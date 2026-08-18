@@ -96,6 +96,45 @@ self_vllm 通过以下方式降低学习门槛：
   └── 代码模块: self_vllm/server/
 ```
 
+## 开发进度
+
+> 当前版本: v0.1.0
+
+| 阶段 | 模块 | 状态 | 说明 |
+|------|------|------|------|
+| 1 | 项目骨架与基础设施 | ✅ 已完成 | 目录结构、配置文件、README、架构文档 |
+| 2 | 分词器 (`self_vllm/tokenizer/`) | ✅ 已完成 | BPE 分词器、词表管理、配套教程 x2、示例 x1 |
+| 3 | 模型与 Attention (`self_vllm/models/`) | 🚧 待开发 | RoPE 位置编码、多头注意力、简化版 LLaMA |
+| 4 | 内存管理 (`self_vllm/memory/`) | 🚧 待开发 | KV Cache、Block 管理器、PagedAttention |
+| 5 | 调度与批处理 (`self_vllm/core/` + `self_vllm/batch/`) | 🚧 待开发 | 推理引擎、请求调度、Continuous Batching、采样器 |
+| 6 | API 服务 (`self_vllm/server/`) | 🚧 待开发 | FastAPI 服务器、OpenAI 兼容接口、流式输出 |
+
+### 待办清单
+
+- [x] 项目骨架搭建（目录结构、配置文件、CI 基础）
+- [x] BPE 分词器实现（训练、编码、解码、保存/加载）
+- [x] 词表管理（Token ↔ ID 映射、特殊 Token、持久化）
+- [x] LLM 推理基础教程 (Tutorial 01)
+- [x] 分词器原理教程 (Tutorial 02)
+- [x] 基础推理示例 (examples/01_basic_inference.py)
+- [ ] RoPE 旋转位置编码实现 (`models/rope.py`)
+- [ ] 多头注意力机制实现 (`models/attention.py`)
+- [ ] 简化版 LLaMA 模型 (`models/llama.py`)
+- [ ] KV Cache 教程 (Tutorial 03) + 实现 (`memory/kv_cache.py`)
+- [ ] PagedAttention 教程 (Tutorial 04) + 实现 (`memory/paged_attention.py`)
+- [ ] Block 管理器 (`memory/block_manager.py`)
+- [ ] 序列状态管理 (`core/sequence.py`)
+- [ ] 请求调度器 (`core/scheduler.py`)
+- [ ] Continuous Batching 教程 (Tutorial 05) + 实现 (`batch/continuous_batcher.py`)
+- [ ] 调度策略教程 (Tutorial 06) + 实现 (`core/scheduler.py`)
+- [ ] 采样策略实现 (`core/sampler.py`)
+- [ ] 推理引擎主循环 (`core/engine.py`)
+- [ ] 推理服务教程 (Tutorial 07)
+- [ ] FastAPI 服务器 (`server/app.py`)
+- [ ] OpenAI 兼容协议 (`server/protocol.py`)
+- [ ] 单元测试覆盖
+- [ ] 英文 README (README_EN.md)
+
 ## 快速开始
 
 ### 安装
@@ -255,6 +294,6 @@ Continuous Batching:
 
 **如果这个项目对你有帮助，请给一个 Star！**
 
-[Star this repo](https://github.com/your-username/self_vllm) | [Read the tutorials](tutorials/) | [Run examples](examples/)
+[Star this repo](https://github.com/whu-zk/self_vllm) | [Read the tutorials](tutorials/) | [Run examples](examples/)
 
 </div>
