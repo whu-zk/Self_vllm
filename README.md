@@ -68,32 +68,36 @@ self_vllm 通过以下方式降低学习门槛：
 └─────────────────────────────────────────────────────────┘
 ```
 
-## 学习路线图
+## 学习路线图（面试导向）
 
-建议按以下顺序学习，每个阶段都建立在前一阶段的基础上：
+教程按 **面试考察主题** 组织，每篇包含原理详解、定量分析和高频面试 Q&A：
 
 ```
-阶段 1: 基础概念
-  ├── Tutorial 01: LLM 推理基础（从输入到输出的完整流程）
-  ├── Tutorial 02: 分词器原理与实现
-  └── 代码模块: self_vllm/tokenizer/
+核心主线 (必问基础):
+  Tutorial 01: 基础原理篇     → 推理流程、Prefill/Decode、分词器
+  Tutorial 02: Attention 篇     → MHA/GQA、FlashAttention、RoPE
+  Tutorial 03: KV Cache 篇     → 内存定量计算、优化策略
+  Tutorial 04: PagedAttention 篇 → 虚拟内存类比、Block Table
+  Tutorial 05: 批处理调度篇    → Continuous Batching、抢占、Chunked Prefill
 
-阶段 2: 模型与注意力机制
-  ├── Tutorial 03: KV Cache 为什么能加速推理
-  └── 代码模块: self_vllm/models/
+优化专题 (高频考点):
+  Tutorial 06: 模型量化篇     → INT8/INT4、GPTQ/AWQ
+  Tutorial 07: 投机解码篇     → Draft Model、无损验证
+  Tutorial 08: 分布式推理篇    → Tensor/Pipeline Parallel
 
-阶段 3: 内存管理（核心亮点）
-  ├── Tutorial 04: PagedAttention 详解
-  └── 代码模块: self_vllm/memory/
+面试速查:
+  Tutorial 09: 高频面试题集    → 55+ 题速查手册 + 系统设计题框架
+```
 
-阶段 4: 调度与批处理（核心亮点）
-  ├── Tutorial 05: Continuous Batching 详解
-  ├── Tutorial 06: 调度策略详解
-  └── 代码模块: self_vllm/core/ + self_vllm/batch/
+对应代码模块：
 
-阶段 5: 服务部署
-  ├── Tutorial 07: 从零搭建推理服务
-  └── 代码模块: self_vllm/server/
+```
+self_vllm/tokenizer/  ← Tutorial 01 (分词器部分)
+self_vllm/models/     ← Tutorial 02 (Attention/RoPE/LLaMA)
+self_vllm/memory/     ← Tutorial 03, 04 (KV Cache/PagedAttention)
+self_vllm/core/       ← Tutorial 05 (引擎/调度/采样)
+self_vllm/batch/      ← Tutorial 05 (Continuous Batching)
+self_vllm/server/     ← 服务部署 (API)
 ```
 
 ## 开发进度
@@ -111,29 +115,43 @@ self_vllm 通过以下方式降低学习门槛：
 
 ### 待办清单
 
-- [x] 项目骨架搭建（目录结构、配置文件、CI 基础）
+**教程 (面试导向)**:
+- [x] Tutorial 01: 基础原理篇（推理流程 + 分词器）
+- [x] Tutorial 02: Attention 与 FlashAttention 篇
+- [x] Tutorial 03: KV Cache 篇
+- [x] Tutorial 04: PagedAttention 篇
+- [x] Tutorial 05: Continuous Batching 与调度篇
+- [x] Tutorial 06: 模型量化篇
+- [x] Tutorial 07: 投机解码篇
+- [x] Tutorial 08: 分布式推理篇
+- [x] Tutorial 09: 高频面试题集手册
+
+**代码实现**:
+- [x] 项目骨架搭建（目录结构、配置文件）
 - [x] BPE 分词器实现（训练、编码、解码、保存/加载）
 - [x] 词表管理（Token ↔ ID 映射、特殊 Token、持久化）
-- [x] LLM 推理基础教程 (Tutorial 01)
-- [x] 分词器原理教程 (Tutorial 02)
 - [x] 基础推理示例 (examples/01_basic_inference.py)
 - [ ] RoPE 旋转位置编码实现 (`models/rope.py`)
 - [ ] 多头注意力机制实现 (`models/attention.py`)
 - [ ] 简化版 LLaMA 模型 (`models/llama.py`)
-- [ ] KV Cache 教程 (Tutorial 03) + 实现 (`memory/kv_cache.py`)
-- [ ] PagedAttention 教程 (Tutorial 04) + 实现 (`memory/paged_attention.py`)
+- [ ] KV Cache 实现 (`memory/kv_cache.py`)
+- [ ] PagedAttention 实现 (`memory/paged_attention.py`)
 - [ ] Block 管理器 (`memory/block_manager.py`)
 - [ ] 序列状态管理 (`core/sequence.py`)
 - [ ] 请求调度器 (`core/scheduler.py`)
-- [ ] Continuous Batching 教程 (Tutorial 05) + 实现 (`batch/continuous_batcher.py`)
-- [ ] 调度策略教程 (Tutorial 06) + 实现 (`core/scheduler.py`)
+- [ ] Continuous Batching 实现 (`batch/continuous_batcher.py`)
 - [ ] 采样策略实现 (`core/sampler.py`)
 - [ ] 推理引擎主循环 (`core/engine.py`)
-- [ ] 推理服务教程 (Tutorial 07)
 - [ ] FastAPI 服务器 (`server/app.py`)
 - [ ] OpenAI 兼容协议 (`server/protocol.py`)
+- [ ] PagedAttention 可视化示例 (examples/02)
+- [ ] 批处理调度示例 (examples/03)
+- [ ] API 服务示例 (examples/04)
+
+**工程化**:
 - [ ] 单元测试覆盖
 - [ ] 英文 README (README_EN.md)
+- [ ] CI 配置 (GitHub Actions)
 
 ## 快速开始
 
@@ -255,7 +273,7 @@ Continuous Batching:
   ...                                  ← GPU 始终满载
 ```
 
-详见 [Tutorial 05: Continuous Batching 详解](tutorials/05_continuous_batching.md)
+详见 [Tutorial 05: Continuous Batching 与调度篇](tutorials/05_batching_and_scheduling.md)
 
 ## 与真实 vLLM 的对比
 
